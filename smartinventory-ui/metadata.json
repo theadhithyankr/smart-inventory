@@ -1,0 +1,6 @@
+{
+  "name": "SmartInventory",
+  "description": "A premium inventory dashboard for the Smart Inventory & Tracking API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

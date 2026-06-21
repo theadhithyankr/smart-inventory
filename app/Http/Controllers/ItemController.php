@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Item;
+use App\Models\Movement;
 use Illuminate\Http\Request;
 
 class ItemController extends Controller
@@ -12,13 +13,35 @@ class ItemController extends Controller
         return response()->json(Item::all(), 200);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    public function lowStock()
+    {
+        $items = Item::where('stock', '<', 5)->get();
+        return response()->json($items, 200);
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string',
+            'sku' => 'required|string|unique:items,sku',
+            'stock' => 'required|integer|min:0',
+            'location' => 'required|string',
+        ]);
+
+        $item = Item::create($request->all());
+        return response()->json($item, 201);
+    }
+
+    public function movements($id)
+    {
+        $item = Item::findOrFail($id);
+        return response()->json($item->movements, 200);
+    }
+
     public function updateStock(Request $request, $id)
     {
         $request->validate([
-            'quantity' => 'required|integer',
+            'quantity' => 'required|integer|min:1',
             'type' => 'required|in:inbound,outbound',
             'location' => 'required|string'
         ]);
@@ -37,38 +60,16 @@ class ItemController extends Controller
         $item->location = $request->location;
         $item->save();
 
+        Movement::create([
+            'item_id' => $item->id,
+            'quantity' => $request->quantity,
+            'type' => $request->type,
+            'location' => $request->location,
+        ]);
+
         return response()->json([
             'message' => 'Stock updated successfully',
             'item' => $item
         ], 200);
-    }
-
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Item $item)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Item $item)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Item $item)
-    {
-        //
     }
 }
