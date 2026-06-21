@@ -15,6 +15,7 @@ export interface Movement {
   type: 'inbound' | 'outbound';
   location: string;
   created_at: string;
+  item?: Item;
 }
 
 export interface ToastMessage {

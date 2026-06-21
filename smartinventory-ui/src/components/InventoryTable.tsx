@@ -1,15 +1,16 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { History, PlusCircle, Inbox } from 'lucide-react';
+import { History, PlusCircle, Inbox, Trash2 } from 'lucide-react';
 import { Item } from '../types';
 
 interface InventoryTableProps {
   items: Item[];
   onOpenMovement: (item: Item) => void;
   onOpenHistory: (item: Item) => void;
+  onDeleteItem: (id: number) => void;
 }
 
-export function InventoryTable({ items, onOpenMovement, onOpenHistory }: InventoryTableProps) {
+export function InventoryTable({ items, onOpenMovement, onOpenHistory, onDeleteItem }: InventoryTableProps) {
   if (items.length === 0) {
     return (
       <div className="bg-white rounded-2xl border border-slate-100 p-12 text-center shadow-sm">
@@ -81,6 +82,17 @@ export function InventoryTable({ items, onOpenMovement, onOpenHistory }: Invento
                         className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
                       >
                         <History className="w-5 h-5" />
+                      </button>
+                      <button
+                        onClick={() => {
+                          if (window.confirm(`Delete "${item.name}"? This cannot be undone.`)) {
+                            onDeleteItem(item.id);
+                          }
+                        }}
+                        title="Delete Item"
+                        className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                      >
+                        <Trash2 className="w-5 h-5" />
                       </button>
                     </div>
                   </td>

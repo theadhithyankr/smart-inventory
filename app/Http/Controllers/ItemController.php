@@ -32,10 +32,22 @@ class ItemController extends Controller
         return response()->json($item, 201);
     }
 
+    public function allMovements()
+    {
+        return response()->json(Movement::with('item')->latest()->get(), 200);
+    }
+
     public function movements($id)
     {
         $item = Item::findOrFail($id);
         return response()->json($item->movements, 200);
+    }
+
+    public function destroy($id)
+    {
+        $item = Item::findOrFail($id);
+        $item->delete();
+        return response()->json(['message' => 'Item deleted successfully'], 200);
     }
 
     public function updateStock(Request $request, $id)

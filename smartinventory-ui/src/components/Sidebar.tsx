@@ -5,10 +5,23 @@ import { motion, AnimatePresence } from 'motion/react';
 interface SidebarProps {
   isOpen: boolean;
   setIsOpen: (v: boolean) => void;
+  activeView: string;
+  onViewChange: (view: string) => void;
 }
 
-export function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
+const navItems = [
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'items', label: 'Items', icon: Boxes },
+  { id: 'movements', label: 'Movements', icon: Activity },
+];
+
+export function Sidebar({ isOpen, setIsOpen, activeView, onViewChange }: SidebarProps) {
   const isMobile = window.innerWidth < 768;
+
+  const handleNav = (id: string) => {
+    onViewChange(id);
+    if (isMobile) setIsOpen(false);
+  };
 
   const content = (
     <div className="h-full bg-brand-sidebar text-slate-300 w-64 flex flex-col pt-6 pb-4">
@@ -20,25 +33,29 @@ export function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
       </div>
 
       <nav className="flex-1 px-4 space-y-1">
-        <a href="#" className="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/10 text-white transition-colors">
-          <LayoutDashboard className="w-5 h-5 opacity-90" />
-          <span className="font-medium">Dashboard</span>
-        </a>
-        <a href="#" className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-white transition-colors">
-          <Boxes className="w-5 h-5 opacity-70" />
-          <span className="font-medium">Items</span>
-        </a>
-        <a href="#" className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-white transition-colors">
-          <Activity className="w-5 h-5 opacity-70" />
-          <span className="font-medium">Movements</span>
-        </a>
+        {navItems.map(item => {
+          const Icon = item.icon;
+          const isActive = activeView === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => handleNav(item.id)}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-left cursor-pointer ${
+                isActive ? 'bg-white/10 text-white' : 'hover:bg-white/5 hover:text-white'
+              }`}
+            >
+              <Icon className={`w-5 h-5 ${isActive ? 'opacity-90' : 'opacity-70'}`} />
+              <span className="font-medium">{item.label}</span>
+            </button>
+          );
+        })}
       </nav>
 
       <div className="px-4 mt-auto">
-        <a href="#" className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-white transition-colors">
+        <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-white transition-colors text-left cursor-pointer">
           <Settings className="w-5 h-5 opacity-70" />
           <span className="font-medium">Settings</span>
-        </a>
+        </button>
       </div>
     </div>
   );
