@@ -2,7 +2,6 @@
 
 Smart Inventory is a full-stack inventory tracking system for managing stock items, warehouse locations, and inbound/outbound movement history. It uses a Laravel API for inventory rules and persistence, with a React dashboard for day-to-day stock operations.
 
-![Smart Inventory demo](demo.webp)
 
 ## About
 
